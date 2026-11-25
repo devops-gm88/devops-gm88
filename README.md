@@ -8,28 +8,40 @@ shows what happened and why.
 
 ## What I am working on
 
+- **Evaluation you can trust** - ground-truth sets, refusal items, a paired interval, and a negative control that fails
+  the build when the measurement itself is broken.
 - **Agent approval gates** - every write goes through a person, the decision is logged with a stable id, and a retry
   cannot produce a second write.
-- **Evaluation you can trust** - ground-truth sets, refusal items, and a negative control that fails the build when the
-  measurement itself is broken.
 - **Document extraction at scale** - deterministic validation, exception queues, and holding a record instead of
   guessing.
 
 ## Public work
 
-| repository | what it does | proof |
+Every row below is one sentence on what it does, the count its suite reports, and the number the repo actually
+measured. Rows without a CI badge say so and point at the committed run output instead.
+
+| repository | what it does | evidence |
 |---|---|---|
-| [claimcheck](https://github.com/devops-gm88/claimcheck) | claim in, run out, a status on every row | 51 tests; negative control fails the build |
-| [local-agent-bridge](https://github.com/devops-gm88/local-agent-bridge) | phone approval in front of sensitive writes | 134 tests |
-| [automation-audit](https://github.com/devops-gm88/automation-audit) | ten rules over an n8n export, every finding cites a JSON pointer that re-verifies | 15/15 acceptance, clean control at zero |
-| [fleet-inspection](https://github.com/devops-gm88/fleet-inspection) | 15 named acceptance checks that fail the build | 54 tests |
-| [signal-method-lab](https://github.com/devops-gm88/signal-method-lab) | 7 arms, 5 seeds, pre-registered | published null with confidence interval |
-| [local-llm-k8s](https://github.com/devops-gm88/local-llm-k8s) | single-node k3s model serving with a cost model | 97-107 tokens/s CPU-only, 0 errors |
+| [eval-harness](https://github.com/devops-gm88/eval-harness) | scoring for retrieval and agent output, with a shuffled-pairing control that fails when the measurement is broken | 76 tests, CI; reproduces 25/30 -> 27/30 and 3/3 refusals; control p = 0.0010 |
+| [agent-approval](https://github.com/devops-gm88/agent-approval) | an approval as a single-use, expiring, payload-bound token over a hash-chained ledger | 25 tests, CI; demo does 1 write, records 4 refusals, verifies the chain |
+| [claimcheck](https://github.com/devops-gm88/claimcheck) | claim in, per-item evidence report out, with a status on every row | 51 tests, CI; verdict NOT SUPPORTED on a null claim, control at chance p = 0.005 |
+| [local-agent-bridge](https://github.com/devops-gm88/local-agent-bridge) | phone approval in front of sensitive writes by a local agent | 134 tests: 133 pass, 1 skipped, CI |
+| [automation-audit](https://github.com/devops-gm88/automation-audit) | ten rules over an n8n export, every finding cites a JSON pointer that re-verifies | 24 tests, CI; 14/14 findings re-derived from 12 workflows |
+| [fleet-inspection](https://github.com/devops-gm88/fleet-inspection) | pre-use and post-use inspection compared item by item, with photo evidence | 54 tests, CI; 15/15 acceptance checks pass |
+| [signal-method-lab](https://github.com/devops-gm88/signal-method-lab) | a hand-written training loop and an experiment design that can report a null | 45 tests, CI; method minus augmentation OOD AUC +0.000 [-0.003, +0.002] |
+| [local-llm-k8s](https://github.com/devops-gm88/local-llm-k8s) | single-node k3s model serving with a measured benchmark and a cost model | 12 tests, CI; 104.8-107.1 output tokens/s CPU-only, 0% errors |
+| [rag-eval-demo](https://github.com/devops-gm88/rag-eval-demo) | a published eval set: 30 questions, 3 that must be refused, every result in JSON | 25/30 -> 27/30, 3/3 refusals; committed reports, no CI |
+| [lora-eval-delta](https://github.com/devops-gm88/lora-eval-delta) | LoRA fine-tune evaluated before and after on the same 100 documents | 35/100 -> 100/100 exact match, 95% CI [+0.55, +0.74]; committed results, no CI |
+| [mcp-validation-server](https://github.com/devops-gm88/mcp-validation-server) | MCP server with data-validation tools that return reasons, not exceptions | 139 tests, CI; on PyPI |
+| [mcp-connector-lint](https://github.com/devops-gm88/mcp-connector-lint) | three read-only checks for an MCP connector and its directory listing | 81 tests, CI; no network |
+| [fastapi-rag-service](https://github.com/devops-gm88/fastapi-rag-service) | typed FastAPI RAG service with Pydantic contracts on every request | 34 tests passed against real Postgres and a real model; no CI |
+| [synthetic-etl-env](https://github.com/devops-gm88/synthetic-etl-env) | synthetic transformation tasks with a deterministic verifier and a measured baseline | reference 120/120, model baseline 16/120; committed results, no CI |
 
 Site and write-ups: [superintelligencesystems.ca/proof](https://superintelligencesystems.ca/proof/)
 
 ## How I work
 
-- A number in a README is a test, a fixture or a CI check, or it is not written.
-- If a claim cannot be shown, it is stated as a limitation instead.
+- Numbers in these repos are quoted from a run: a test, a fixture or a CI log. Where a run is missing, the README says
+  that instead of showing a badge.
+- If a claim cannot be shown, it is written as a limitation.
 - Small systems that a team can own, documented so it can be extended without me.
