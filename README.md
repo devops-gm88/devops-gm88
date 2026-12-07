@@ -1,4 +1,4 @@
-# SK Saimon
+# SK S
 
 I build AI systems that act on real records, and I measure them before I describe them.
 
