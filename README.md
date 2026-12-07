@@ -2,26 +2,22 @@
 
 I build AI systems that act on real records, and I measure them before I describe them.
 
-Most of my work sits in one of two shapes: **document pipelines** that extract, validate and file at scale with a
-written reason for every exception, and **agents** that take actions behind a human approval, with an audit trail that
-shows what happened and why.
+Most of my work sits in one of two shapes: document pipelines that extract, validate and file at scale with a written reason for every exception, and agents that take actions behind a human approval, with an audit trail that shows what happened and why.
 
 ## What I am working on
 
-- **Evaluation you can trust** - ground-truth sets, refusal items, a paired interval, and a negative control that fails
-  the build when the measurement itself is broken.
-- **Agent approval gates** - every write goes through a person, the decision is logged with a stable id, and a retry
-  cannot produce a second write.
-- **Document extraction at scale** - deterministic validation, exception queues, and holding a record instead of
-  guessing.
+- Local-first automation loops (`agent-factory`) - free shell gates detect real issues on a schedule, and an LLM runs only on verified findings.
+- Evaluation you can trust - ground-truth sets, refusal items, a paired interval, and a negative control that fails the build when the measurement itself is broken.
+- Agent approval gates - every write goes through a person, the decision is logged with a stable id, and a retry cannot produce a second write.
+- Document extraction at scale - deterministic validation, exception queues, and holding a record instead of guessing.
 
 ## Public work
 
-Every row below is one sentence on what it does, the count its suite reports, and the number the repo actually
-measured. Rows without a CI badge say so and point at the committed run output instead.
+Every row below is one sentence on what it does, the count its suite reports, and the number the repo actually measured. Rows without a CI badge say so and point at the committed run output instead.
 
 | repository | what it does | evidence |
 |---|---|---|
+| [agent-factory](https://github.com/devops-gm88/agent-factory) | local-first automation loop where free shell gates detect issues before an LLM runs | MIT, CI (`check_public_safe.sh`), local fixtures and one-way sync pattern |
 | [eval-harness](https://github.com/devops-gm88/eval-harness) | scoring for retrieval and agent output, with a shuffled-pairing control that fails when the measurement is broken | 76 tests, CI; reproduces 25/30 -> 27/30 and 3/3 refusals; control p = 0.0010 |
 | [agent-approval](https://github.com/devops-gm88/agent-approval) | an approval as a single-use, expiring, payload-bound token over a hash-chained ledger | 25 tests, CI; demo does 1 write, records 4 refusals, verifies the chain |
 | [claimcheck](https://github.com/devops-gm88/claimcheck) | claim in, per-item evidence report out, with a status on every row | 51 tests, CI; verdict NOT SUPPORTED on a null claim, control at chance p = 0.005 |
@@ -37,11 +33,10 @@ measured. Rows without a CI badge say so and point at the committed run output i
 | [fastapi-rag-service](https://github.com/devops-gm88/fastapi-rag-service) | typed FastAPI RAG service with Pydantic contracts on every request | 34 tests passed against real Postgres and a real model; no CI |
 | [synthetic-etl-env](https://github.com/devops-gm88/synthetic-etl-env) | synthetic transformation tasks with a deterministic verifier and a measured baseline | reference 120/120, model baseline 16/120; committed results, no CI |
 
-Site and write-ups: [superintelligencesystems.ca/proof](https://superintelligencesystems.ca/proof/)
+Site and write-ups: [superintelligencesystems.ca/proof](https://superintelligencesystems.ca/proof/) | [superintelligencesystems.ca/agent-factory](https://superintelligencesystems.ca/agent-factory/)
 
 ## How I work
 
-- Numbers in these repos are quoted from a run: a test, a fixture or a CI log. Where a run is missing, the README says
-  that instead of showing a badge.
+- Numbers in these repos are quoted from a run: a test, a fixture or a CI log. Where a run is missing, the README says that instead of showing a badge.
 - If a claim cannot be shown, it is written as a limitation.
 - Small systems that a team can own, documented so it can be extended without me.
