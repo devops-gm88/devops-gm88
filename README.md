@@ -1,8 +1,15 @@
-# SK S
+# SK Saimon
 
-I build AI systems that act on real records, and I measure them before I describe them.
+SK Saimon (SK S), founder of Super Intelligence Systems in Oakville, Ontario. I build AI systems that act on real records, and I measure them before I describe them.
 
 Most of my work sits in one of two shapes: document pipelines that extract, validate and file at scale with a written reason for every exception, and agents that take actions behind a human approval, with an audit trail that shows what happened and why.
+
+## Products
+
+Two live products, both built and run here:
+
+- [Command in Sync](https://www.commandinsync.com): the office system for commercial construction. Estimating, labor burden, AIA change orders and job-cost control in one ledger. Six free office calculators (labor burden, change order, concrete yield, trench spoil, voltage drop, crane rigging), no account needed. GPS coordinates saved by a foreman in the field land in the office log table, the report preview and the printed PDF. Writes are limited to the author or an admin, with an audit trail on every change. 26 Vitest tests at 99.16% statement coverage.
+- [Sync Crew](https://www.synccrew.app): the field terminal. Offline GPS timecards with Nominatim street labels and photo log attachments, queued on the phone and synced into Command in Sync on reconnect. Four free MEP trade calculators (pipe offset, cable tray fill, conduit and box fill, wire pull). 23 Vitest tests.
 
 ## What I am working on
 
@@ -33,7 +40,7 @@ Every row below is one sentence on what it does, the count its suite reports, an
 | [fastapi-rag-service](https://github.com/devops-gm88/fastapi-rag-service) | typed FastAPI RAG service with Pydantic contracts on every request | 34 tests passed against real Postgres and a real model; no CI |
 | [synthetic-etl-env](https://github.com/devops-gm88/synthetic-etl-env) | synthetic transformation tasks with a deterministic verifier and a measured baseline | reference 120/120, model baseline 16/120; committed results, no CI |
 
-Site and write-ups: [superintelligencesystems.ca/proof](https://superintelligencesystems.ca/proof/) | [superintelligencesystems.ca/agent-factory](https://superintelligencesystems.ca/agent-factory/)
+Site and write-ups: [superintelligencesystems.ca](https://superintelligencesystems.ca/) | [superintelligencesystems.ca/proof](https://superintelligencesystems.ca/proof/) | [commandinsync.com](https://www.commandinsync.com/) | [synccrew.app](https://www.synccrew.app/)
 
 ## How I work
 
